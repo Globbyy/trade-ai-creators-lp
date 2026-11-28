@@ -233,6 +233,8 @@ textarea.input{min-height:5.5rem;resize:vertical}
 .form-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.5rem}
 .btn-ghost{background:none;border:0;color:var(--color-content-tertiary);font-size:.9375rem;font-weight:500;cursor:pointer;padding:.75rem .25rem}
 .btn-ghost:hover{color:var(--color-content-primary)}
+.form-nav .cta:disabled{opacity:.7;cursor:default}
+@media(max-width:640px){.form-nav{flex-direction:column-reverse;align-items:stretch;gap:.25rem;margin-top:1rem}.nav-spacer{display:none}.form-nav .cta{width:100%;min-height:60px;font-size:1.0625rem}.form-nav .cta>span:first-child{flex:1;text-align:center;padding-left:42px}.btn-ghost{align-self:center}}
 .form-foot{margin:1.25rem 0 0;text-align:center;font-size:.75rem;color:var(--color-content-muted)}
 .success{display:none;text-align:center;padding:1.5rem 0 .5rem}
 .success.is-on{display:block;animation:fade .4s var(--ease)}
@@ -379,8 +381,8 @@ textarea.input{min-height:5.5rem;resize:vertical}
           <input type="hidden" name="source" id="f-source">
           <div class="form-nav">
             <button type="button" class="btn-ghost" id="backBtn" hidden>← Back</button>
-            <span></span>
-            <button type="submit" class="cta cta--md" id="nextBtn">Continue</button>
+            <span class="nav-spacer"></span>
+            <button type="submit" class="cta cta--md cta--arrow" id="nextBtn"><span id="nextLbl">Continue</span><span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M6.2 3.2 10.8 8l-4.6 4.8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
           </div>
         </form>
 
@@ -503,6 +505,7 @@ document.querySelectorAll(".hero-media .vslot").forEach(s => mountVideo(s, s.dat
 const form = document.getElementById("applyForm");
 const steps = [...form.querySelectorAll(".fstep")];
 const nextBtn = document.getElementById("nextBtn");
+const nextLbl = document.getElementById("nextLbl");
 const backBtn = document.getElementById("backBtn");
 let cur = 0;
 
@@ -513,7 +516,7 @@ function showStep(n){
   document.getElementById("stepCount").textContent = "Step " + (n + 1) + " of " + steps.length;
   document.getElementById("progressBar").style.width = ((n + 1) / steps.length * 100) + "%";
   backBtn.hidden = n === 0;
-  nextBtn.textContent = n === steps.length - 1 ? "Submit application" : "Continue";
+  nextLbl.textContent = n === steps.length - 1 ? "Submit application" : "Continue";
 }
 
 function validate(step){
@@ -546,7 +549,7 @@ form.addEventListener("submit", async e => {
   const data = Object.fromEntries(new FormData(form));
   data.submitted_at = new Date().toISOString();
   data.page = location.href;
-  nextBtn.disabled = true; nextBtn.textContent = "Sending…";
+  nextBtn.disabled = true; nextLbl.textContent = "Sending…";
   try {
     if (FORM_ENDPOINT) {
       const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
@@ -560,7 +563,7 @@ form.addEventListener("submit", async e => {
     document.getElementById("success").classList.add("is-on");
   } catch (err) {
     console.error(err);
-    nextBtn.disabled = false; nextBtn.textContent = "Try again";
+    nextBtn.disabled = false; nextLbl.textContent = "Try again";
     alert("Something went wrong. Please try again in a moment.");
   }
 });
