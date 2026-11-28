@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade AI Creators - Get paid to post</title>
+<meta name="description" content="Trade AI pays creators to post short videos about our AI trading app. No big following needed. Apply in 2 minutes.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="Get paid to make content - Trade AI Creators">
+<meta property="og:description" content="No big following needed. We coach you, you post, you get paid on views.">
+<meta name="theme-color" content="#010012">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   Design tokens - copied 1:1 from gettrade.ai (_astro CSS)
+   ========================================================== */
+:root{
+  --color-brand:#9c18ff;
+  --color-brand-hover:#ad3dff;
+  --color-brand-text:#b866ff;
+  --color-accent-blue:#4d77d9;
+  --color-accent-blue-high:#5b8cff;
+  --color-accent-cyan:#22ddee;
+  --color-glow-blue:#6f4bff;
+  --color-glow-purple:#5a2375;
+  --color-on-brand:#fff;
+  --color-surface-base:#010012;
+  --color-surface-band:#0b0a17;
+  --color-surface-raised:#100f1b;
+  --color-surface-elevated:#15141f;
+  --color-surface-overlay:#1e1e24;
+  --color-surface-border:#ffffff12;
+  --color-surface-border-strong:#ffffff1f;
+  --color-content-primary:#edeff7;
+  --color-content-secondary:#bcbfcc;
+  --color-content-tertiary:#9da2b3;
+  --color-content-muted:#7a7f91;
+  --color-long:#3ee0b0;
+  --font-sans:"Inter",ui-sans-serif,system-ui,sans-serif;
+  --display-tracking:-.035em;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --radius-xl:.75rem;
+  --radius-2xl:1rem;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-surface-base);color:var(--color-content-primary);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:100%;max-width:80rem;margin-inline:auto;padding-inline:1rem}
+@media(min-width:640px){.wrap{padding-inline:1.5rem}}
+.text-brand{color:var(--color-brand-text)}
+
+/* Background: mesh + dotted atmosphere (gettrade.ai .lp-bg-mesh / .lp-atmos) */
+.bg-mesh{position:fixed;inset:0;z-index:-2;pointer-events:none;background-color:var(--color-surface-base);
+  background-image:
+    radial-gradient(ellipse 110% 55% at 50% -25%,#9c18ff61,#0000 58%),
+    radial-gradient(ellipse 55% 42% at 100% 8%,#5a237547,#0000 52%),
+    radial-gradient(ellipse 48% 38% at 0% 28%,#6f4bff24,#0000 48%),
+    radial-gradient(ellipse 90% 45% at 50% 100%,#9c18ff1f,#0000 55%)}
+.atmos{position:absolute;inset:0 0 auto 0;height:1100px;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(circle at 1px 1px,#ffffff1a 1px,#0000 0);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(#000 0%,#00000059 55%,#0000 82%);mask-image:linear-gradient(#000 0%,#00000059 55%,#0000 82%)}
+
+/* Header (gettrade.ai .lp-header) */
+.header{position:absolute;top:0;inset-inline:0;z-index:50;padding:.5rem .75rem 0}
+@media(min-width:1024px){.header{padding-top:1.25rem}}
+.header-inner{max-width:80rem;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:1.25rem;
+  border:1px solid var(--color-surface-border);background:color-mix(in srgb,var(--color-surface-raised) 72%,transparent);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:.875rem;padding:.4375rem .5rem .4375rem .75rem}
+.logo{height:1.375rem;width:auto}
+@media(min-width:1024px){.logo{height:1.5rem}.header-inner{padding:.625rem .75rem .625rem 1.25rem}}
+.nav{display:none;gap:2rem}
+.nav a{color:var(--color-content-tertiary);font-size:.875rem;transition:color .15s var(--ease)}
+.nav a:hover{color:var(--color-content-primary)}
+@media(min-width:1024px){.nav{display:flex}}
+
+/* CTA (gettrade.ai .cta--blue / .cta--with-arrow / .cta--hero) */
+.cta{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.75rem;border:0;cursor:pointer;
+  border-radius:9999px;color:#fff;font-weight:600;white-space:nowrap;
+  background-image:linear-gradient(to bottom right,color-mix(in srgb,var(--color-accent-blue-high) 85%,black),var(--color-accent-blue-high));
+  box-shadow:0 6px 18px color-mix(in srgb,var(--color-accent-blue-high) 28%,transparent);
+  transition:filter .3s var(--ease),box-shadow .3s var(--ease),transform .15s var(--ease)}
+.cta:hover{filter:brightness(1.08)}
+.cta:active{transform:scale(.97)}
+.cta:focus-visible{outline:2px solid var(--color-brand-text);outline-offset:3px}
+.cta--sm{font-size:.875rem;padding:.5rem 1.125rem}
+.cta--md{font-size:1rem;padding:15px 28px}
+.cta--arrow{padding:8px 8px 8px 24px;
+  box-shadow:0 0 20px 1px color-mix(in srgb,var(--color-accent-blue-high) 42%,transparent),0 0 52px 10px color-mix(in srgb,var(--color-brand) 26%,transparent);
+  animation:cta-pulse 3.2s ease-in-out infinite}
+.cta-arrow{width:42px;height:42px;border-radius:50%;background:var(--color-content-primary);color:var(--color-accent-blue-high);display:inline-flex;align-items:center;justify-content:center;flex:none;transition:transform .18s var(--ease)}
+.cta-arrow svg{width:1.1em;height:1.1em}
+.cta:hover .cta-arrow{transform:translateX(2px)}
+.cta--block{width:100%}
+@keyframes cta-pulse{50%{box-shadow:0 0 26px 3px color-mix(in srgb,var(--color-accent-blue-high) 50%,transparent),0 0 64px 14px color-mix(in srgb,var(--color-brand) 30%,transparent)}}
+
+/* Pill banner (gettrade.ai .bfh, repurposed) */
+.pill{display:inline-flex;align-items:center;gap:14px;max-width:100%;padding:8px 14px 8px 8px;border-radius:20px;border:1px solid #0000;
+  background:linear-gradient(120deg,#150b2e,#0c0b1f 60%,#0f1430) padding-box,linear-gradient(115deg,#9c18ff,#5b8cff 55%,#c58bff) border-box;
+  box-shadow:0 0 0 1px #9c18ff1a,0 14px 48px -14px #9c18ffcc;animation:pill-pulse 3s ease-in-out infinite}
+.pill-tag{font-weight:700;font-size:.8125rem;letter-spacing:.02em;padding:7px 11px;border-radius:12px;color:#fff;background:linear-gradient(135deg,#9c18ff,#6f4bff);box-shadow:inset 0 1px 0 #ffffff33}
+.pill-txt{display:flex;flex-direction:column;line-height:1.2;text-align:left}
+.pill-k{font-weight:700;font-size:.875rem;letter-spacing:.06em;text-transform:uppercase}
+.pill-s{font-size:.8125rem;color:var(--color-content-tertiary)}
+@keyframes pill-pulse{50%{box-shadow:0 0 0 1px #9c18ff33,0 18px 56px -14px #9c18ffee}}
+
+/* Hero */
+.hero{padding-top:6.5rem;padding-bottom:4rem;overflow-x:clip}
+main{overflow-x:clip}
+@media(min-width:1024px){.hero{padding-top:9.5rem;padding-bottom:6rem}}
+.hero-grid{display:grid;gap:3rem;align-items:center}
+@media(min-width:1024px){.hero-grid{grid-template-columns:1fr 26rem;gap:4rem}}
+.hero-copy{text-align:center}
+@media(min-width:1024px){.hero-copy{text-align:left}}
+.ref-chip{display:none;align-items:center;gap:.5rem;margin-bottom:1rem;padding:.375rem .75rem .375rem .375rem;border-radius:999px;border:1px solid var(--color-surface-border-strong);background:var(--color-surface-raised);font-size:.8125rem;color:var(--color-content-secondary)}
+.ref-chip.is-on{display:inline-flex}
+.ref-chip b{color:var(--color-content-primary);font-weight:600}
+.ref-dot{width:1.5rem;height:1.5rem;border-radius:999px;background:linear-gradient(135deg,#9c18ff,#12deff);display:grid;place-items:center;font-size:.6875rem;font-weight:700;color:#fff}
+.headline{font-weight:700;letter-spacing:var(--display-tracking);text-wrap:balance;line-height:1.05;margin:1.5rem 0 0;font-size:34px}
+@media(min-width:768px){.headline{font-size:44px}}
+@media(min-width:1024px){.headline{font-size:58px}}
+.lede{margin:1.25rem auto 0;max-width:36rem;color:var(--color-content-tertiary);font-size:1rem;line-height:1.625}
+@media(min-width:640px){.lede{font-size:1.125rem}}
+@media(min-width:1024px){.lede{margin-inline:0}}
+.perks{list-style:none;padding:0;margin:1.75rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+@media(min-width:1024px){.perks{justify-content:flex-start}}
+.perks li{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;color:var(--color-content-secondary);padding:.5rem .875rem;border-radius:999px;border:1px solid var(--color-surface-border);background:color-mix(in srgb,var(--color-surface-raised) 70%,transparent)}
+.perks svg{width:15px;height:15px;color:var(--color-long);flex:none}
+.hero-cta{margin-top:2rem;display:flex;flex-direction:column;align-items:center;gap:1.25rem}
+@media(min-width:1024px){.hero-cta{align-items:flex-start}}
+.proof{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.75rem}
+.avatars{display:flex}
+.avatar{width:2rem;height:2rem;border-radius:999px;box-shadow:0 0 0 2px var(--color-surface-base),0 0 0 3px #ffffff1a;display:grid;place-items:center;font-size:.6875rem;font-weight:700;color:#fff}
+.avatar+.avatar{margin-left:-.5625rem}
+.proof p{margin:0;font-size:.875rem;color:var(--color-content-tertiary)}
+.proof b{color:var(--color-content-primary);font-weight:600}
+
+/* Hero video (featured testimonial) */
+.hero-media{position:relative;width:100%;max-width:17rem;margin-inline:auto}
+@media(min-width:640px){.hero-media{max-width:20rem}}
+.hero-media::before{content:"";position:absolute;inset:-18%;z-index:-1;background:radial-gradient(closest-side,#9c18ff55,#5b8cff22 60%,#0000);filter:blur(10px)}
+.phone{position:relative;border-radius:2rem;padding:.5rem;background:linear-gradient(160deg,#1a173a,#0e0e1e);border:1px solid var(--color-surface-border-strong);box-shadow:0 30px 80px -20px #9c18ff80,inset 0 1px 0 #ffffff14}
+.stat-float{position:absolute;display:flex;align-items:center;gap:.625rem;padding:.625rem .875rem;border-radius:var(--radius-xl);background:color-mix(in srgb,var(--color-surface-elevated) 88%,transparent);border:1px solid var(--color-surface-border-strong);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 18px 40px -12px #000c;font-size:.8125rem;white-space:nowrap}
+.stat-float b{display:block;font-size:1rem;font-variant-numeric:tabular-nums}
+.stat-float span{color:var(--color-content-tertiary)}
+.stat-ico{width:2rem;height:2rem;border-radius:.6rem;display:grid;place-items:center;flex:none}
+.stat-ico svg{width:16px;height:16px}
+.sf-1{left:-2.5rem;top:18%}
+.sf-2{right:-2.25rem;bottom:16%}
+@media(max-width:480px){.sf-1{left:-.5rem}.sf-2{right:-.5rem}}
+
+/* Shared video slot */
+.vslot{position:relative;aspect-ratio:9/16;border-radius:1.5rem;overflow:hidden;background:
+  radial-gradient(120% 70% at 20% 0%,#3a28788c,#0000 60%),
+  radial-gradient(90% 60% at 100% 100%,#462a8099,#0000 60%),#0e0e1e;isolation:isolate}
+.vslot video,.vslot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vslot-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;text-align:center;padding:1rem;color:var(--color-content-muted);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+.vslot-ph::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(circle at 1px 1px,#ffffff14 1px,#0000 0);background-size:18px 18px;-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 10%,#0000 70%);mask-image:radial-gradient(circle at 50% 45%,#000 10%,#0000 70%)}
+.play{width:3.5rem;height:3.5rem;border-radius:999px;display:grid;place-items:center;background:#ffffff1a;border:1px solid #ffffff2e;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;transition:transform .2s var(--ease),background .2s}
+.play svg{width:18px;height:18px;margin-left:3px}
+.vslot:hover .play{transform:scale(1.06);background:#ffffff26}
+.vmeta{position:absolute;inset:auto 0 0 0;padding:2.5rem .875rem .875rem;background:linear-gradient(#0000,#010012e6);display:flex;align-items:center;gap:.625rem;z-index:2}
+.vmeta .avatar{box-shadow:0 0 0 2px #ffffff26;flex:none}
+.vmeta-name{font-size:.875rem;font-weight:600;line-height:1.2}
+.vmeta-sub{font-size:.75rem;color:var(--color-content-tertiary)}
+.vbadge{position:absolute;top:.75rem;left:.75rem;z-index:2;font-size:.6875rem;font-weight:600;padding:.25rem .5rem;border-radius:999px;background:#3ee0b01f;color:var(--color-long);border:1px solid #3ee0b040;font-variant-numeric:tabular-nums}
+
+/* Sections */
+.section{padding-block:4.5rem}
+@media(min-width:1024px){.section{padding-block:6.5rem}}
+.band{background:var(--color-surface-band);border-block:1px solid var(--color-surface-border)}
+.h2{font-weight:700;letter-spacing:var(--display-tracking);text-wrap:balance;line-height:1.08;text-align:center;margin:0;font-size:30px}
+@media(min-width:768px){.h2{font-size:40px}}
+@media(min-width:1024px){.h2{font-size:46px}}
+.sub{text-align:center;max-width:36rem;margin:1rem auto 0;color:var(--color-content-tertiary);font-size:1rem;line-height:1.625}
+.eyebrow{text-align:center;font-size:.6875rem;letter-spacing:.2em;text-transform:uppercase;color:var(--color-content-muted);margin:0 0 .875rem}
+
+/* Steps */
+.steps{list-style:none;padding:0;margin:2.75rem auto 0;display:grid;gap:1rem;max-width:64rem}
+@media(min-width:768px){.steps{grid-template-columns:repeat(3,1fr);gap:1.25rem}}
+.step{padding:1.5rem;border-radius:var(--radius-2xl);border:1px solid var(--color-surface-border);background:linear-gradient(160deg,#1a173aa8,#10102499)}
+.step-n{font-size:.75rem;font-weight:700;letter-spacing:.12em;color:var(--color-brand-text)}
+.step h3{margin:.625rem 0 .375rem;font-size:1.25rem;letter-spacing:-.02em}
+.step p{margin:0;font-size:.9375rem;color:var(--color-content-tertiary);line-height:1.55}
+
+/* Form */
+.form-shell{max-width:44rem;margin:2.75rem auto 0;position:relative}
+.form-shell::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:calc(1.5rem + 1px);background:linear-gradient(135deg,#8ca5ffd9,#b866ff2e 50%,#6f8bff8c);opacity:.55}
+.form-card{border-radius:1.5rem;background:linear-gradient(#10102480,#10102480),var(--color-surface-raised);padding:1.25rem;box-shadow:0 40px 120px -40px #9c18ff80}
+@media(min-width:640px){.form-card{padding:2.25rem}}
+.form-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem}
+.form-top h3{margin:0;font-size:1.125rem;letter-spacing:-.02em}
+.form-top span{font-size:.8125rem;color:var(--color-content-muted);font-variant-numeric:tabular-nums}
+.progress{height:4px;border-radius:999px;background:var(--color-surface-overlay);overflow:hidden;margin-bottom:1.75rem}
+.progress i{display:block;height:100%;width:33.33%;border-radius:inherit;background:linear-gradient(90deg,#9c18ff,#5b8cff);transition:width .45s var(--ease)}
+.fstep{display:none;gap:1.25rem}
+.fstep.is-on{display:grid;animation:fade .35s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.row2{display:grid;gap:1.25rem}
+@media(min-width:640px){.row2{grid-template-columns:1fr 1fr}}
+.field{display:grid;gap:.5rem;min-width:0}
+.field>label,.field>.lbl{font-size:.875rem;font-weight:500;color:var(--color-content-secondary)}
+.hint{font-size:.75rem;color:var(--color-content-muted);margin-top:-.125rem}
+.req{color:var(--color-brand-text)}
+.input{width:100%;padding:.8125rem 1rem;border-radius:var(--radius-xl);border:1px solid var(--color-surface-border-strong);background:#ffffff08;outline:none;transition:border-color .15s,box-shadow .15s,background .15s;font-size:1rem}
+.input::placeholder{color:var(--color-content-muted)}
+.input:focus{border-color:var(--color-accent-blue-high);box-shadow:0 0 0 3px #5b8cff33;background:#ffffff0d}
+select.input{appearance:none;-webkit-appearance:none;padding-right:2.5rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%239da2b3' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;background-size:16px}
+select.input option{background:var(--color-surface-elevated);color:var(--color-content-primary)}
+textarea.input{min-height:5.5rem;resize:vertical}
+.field.has-error .input{border-color:#ff5d7a}
+.err{display:none;font-size:.75rem;color:#ff8da1}
+.field.has-error .err{display:block}
+.choices{display:flex;flex-wrap:wrap;gap:.5rem}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice span{display:inline-flex;align-items:center;padding:.625rem 1rem;border-radius:999px;border:1px solid var(--color-surface-border-strong);background:#ffffff08;font-size:.875rem;color:var(--color-content-secondary);cursor:pointer;transition:all .15s var(--ease)}
+.choice span:hover{border-color:#ffffff38;color:var(--color-content-primary)}
+.choice input:checked+span{border-color:var(--color-accent-blue-high);background:#5b8cff1f;color:var(--color-content-primary);box-shadow:0 0 0 3px #5b8cff22}
+.choice input:focus-visible+span{outline:2px solid var(--color-brand-text);outline-offset:2px}
+.conditional{display:none}
+.conditional.is-on{display:grid}
+.form-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.5rem}
+.btn-ghost{background:none;border:0;color:var(--color-content-tertiary);font-size:.9375rem;font-weight:500;cursor:pointer;padding:.75rem .25rem}
+.btn-ghost:hover{color:var(--color-content-primary)}
+.form-foot{margin:1.25rem 0 0;text-align:center;font-size:.75rem;color:var(--color-content-muted)}
+.success{display:none;text-align:center;padding:1.5rem 0 .5rem}
+.success.is-on{display:block;animation:fade .4s var(--ease)}
+.success-ico{width:4rem;height:4rem;margin:0 auto 1.25rem;border-radius:999px;display:grid;place-items:center;background:#3ee0b01f;border:1px solid #3ee0b04d;color:var(--color-long)}
+.success-ico svg{width:28px;height:28px}
+.success h3{margin:0;font-size:1.5rem;letter-spacing:-.025em}
+.success p{margin:.75rem auto 0;max-width:26rem;color:var(--color-content-tertiary)}
+.mock-note{margin:1.25rem auto 0;max-width:44rem;font-size:.75rem;color:var(--color-content-muted);text-align:center;border:1px dashed var(--color-surface-border-strong);border-radius:var(--radius-xl);padding:.625rem 1rem}
+
+/* Testimonials wall */
+.wall{margin-top:2.75rem;columns:2;column-gap:.75rem}
+@media(min-width:768px){.wall{columns:3;column-gap:1.25rem}}
+@media(min-width:1100px){.wall{columns:4}}
+.wall .vcard{break-inside:avoid;margin-bottom:.75rem;border-radius:1.5rem;border:1px solid var(--color-surface-border);background:var(--color-surface-raised);padding:.375rem;transition:transform .3s var(--ease),border-color .3s}
+@media(min-width:768px){.wall .vcard{margin-bottom:1.25rem}}
+.wall .vcard:hover{transform:translateY(-3px);border-color:var(--color-surface-border-strong)}
+.wall .vslot{border-radius:1.25rem}
+.wall .vcard:nth-child(3n+2) .vslot{aspect-ratio:9/14}
+.vquote{padding:.75rem .625rem .5rem;font-size:.875rem;color:var(--color-content-secondary);line-height:1.5;margin:0}
+.wall-cta{display:flex;justify-content:center;margin-top:2.5rem}
+
+/* Footer */
+.footer{border-top:1px solid var(--color-surface-border);background:linear-gradient(var(--color-surface-base),var(--color-surface-band));padding-block:2.5rem}
+.footer-row{display:flex;flex-direction:column;gap:1rem;align-items:center;justify-content:space-between;font-size:.8125rem;color:var(--color-content-muted)}
+@media(min-width:768px){.footer-row{flex-direction:row}}
+.footer a:hover{color:var(--color-content-primary)}
+
+/* Reveal */
+[data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+[data-reveal].is-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-reveal]{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg-mesh" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="header">
+  <div class="header-inner">
+    <a href="https://gettrade.ai" aria-label="Trade AI">
+      <svg class="logo" viewBox="0 0 541 83" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Trade AI" xmlns="http://www.w3.org/2000/svg"><path d="M214.89 18.0999H193.63V3.3999H251.76V18.0999H230.5V81.4299H214.89V18.0999Z" fill="white"/><path d="M252.66 23.7599H267.36V32.4699C271.88 26.4799 278.1 22.8599 285.68 22.8599H287.83V38.0099H285.68C273.92 38.0099 267.36 44.2299 267.36 53.9599V81.4399H252.66V23.7599Z" fill="white"/><path d="M288.51 52.5999C288.51 35.4099 300.61 22.3999 316.67 22.3999C324.36 22.3999 330.81 25.4499 335.44 30.5399V23.7499H350.14V81.4299H335.44V74.6399C330.8 79.7299 324.36 82.7799 316.67 82.7799C300.61 82.7799 288.51 69.7699 288.51 52.5799V52.5999ZM335.44 52.5999C335.44 43.5499 328.65 36.6499 319.49 36.6499C310.33 36.6499 303.66 43.5499 303.66 52.5999C303.66 61.6499 310.44 68.5499 319.49 68.5499C328.54 68.5499 335.440 61.6499 335.44 52.5999Z" fill="white"/><path d="M358.17 52.6C358.17 35.41 370.27 22.4 386.33 22.4C394.02 22.4 400.47 25.45 405.1 30.54V0H419.8V81.43H405.1V74.64C400.46 79.73 394.02 82.78 386.33 82.78C370.27 82.78 358.17 69.77 358.17 52.58V52.6ZM405.11 52.6C405.11 43.55 398.32 36.65 389.16 36.65C380 36.65 373.33 43.55 373.33 52.6C373.33 61.65 380.11 68.55 389.16 68.55C398.21 68.55 405.11 61.65 405.11 52.6Z" fill="white"/><path d="M427.84 52.5999C427.84 35.4099 441.18 22.3999 458.83 22.3999C476.48 22.3999 489.82 35.4099 489.82 52.8199C489.82 54.3999 489.71 56.2099 489.37 57.6799H443.57C445.49 65.1399 451.49 70.0099 459.4 70.0099C465.39 70.0099 470.37 67.2999 472.97 63.5599H488.92C484.51 74.9799 473.09 82.7899 459.06 82.7899C441.19 82.7899 427.85 69.7799 427.85 52.5899L427.84 52.5999ZM443.67 46.9399H474.09C472.28 39.9299 466.4 35.1799 458.82 35.1799C451.24 35.1799 445.7 39.8199 443.67 46.9399Z" fill="white"/><path d="M495.34 32.7399C495.34 24.0299 501.47 17.4399 509.72 17.4399C514.02 17.4399 517.57 19.2699 519.97 22.3099V18.1299H526.39V47.3499H519.97V43.1699C517.56 46.2099 514.01 48.0399 509.72 48.0399C501.47 48.0399 495.34 41.4499 495.34 32.7399ZM519.97 32.7399C519.97 27.5799 516.13 23.6299 510.98 23.6299C505.83 23.6299 501.93 27.5799 501.93 32.7399C501.93 37.8999 505.77 41.8499 510.98 41.8499C516.19 41.8499 519.97 37.8999 519.97 32.7399Z" fill="url(#lg-a)"/><path d="M531.89 9.36981C531.89 7.01981 533.67 5.2998 535.96 5.2998C538.25 5.2998 540.08 7.01981 540.08 9.36981C540.08 11.7198 538.3 13.4398 535.96 13.4398C533.62 13.4398 531.890 11.6598 531.89 9.36981ZM532.75 18.1298H539.17V47.3498H532.75V18.1298Z" fill="url(#lg-b)"/><path d="M60.96 18.9396L0 81.5196H47.6L101.79 27.2996L91.17 17.8596C87.48 14.5796 82.97 12.7696 78.38 12.3996C72.1 11.8996 65.67 14.0996 60.95 18.9396" fill="url(#lg-c)"/><path d="M85.6501 60.1499L95.3501 70.0599C103.28 78.1599 116.32 78.1799 124.26 70.0899L163.12 30.5399L131.09 14.6899L85.6401 60.1499H85.6501Z" fill="url(#lg-d)"/><path d="M116.28 3.31982L170.97 52.3198V3.31982H116.28Z" fill="url(#lg-e)"/><defs><linearGradient id="lg-a" x1="479.33" y1="32.74" x2="592.57" y2="32.74" gradientUnits="userSpaceOnUse"><stop stop-color="#9C18FF"/><stop offset="1" stop-color="#12DEFF"/></linearGradient><linearGradient id="lg-b" x1="479.33" y1="26.32" x2="592.57" y2="26.32" gradientUnits="userSpaceOnUse"><stop stop-color="#9C18FF"/><stop offset="1" stop-color="#12DEFF"/></linearGradient><linearGradient id="lg-c" x1="26.54" y1="73.81" x2="135.38" y2="-18.96" gradientUnits="userSpaceOnUse"><stop stop-color="#9C18FF"/><stop offset="1" stop-color="#12DEFF"/></linearGradient><linearGradient id="lg-d" x1="56.5" y1="103.12" x2="160.62" y2="14.38" gradientUnits="userSpaceOnUse"><stop stop-color="#9C18FF"/><stop offset="1" stop-color="#12DEFF"/></linearGradient><linearGradient id="lg-e" x1="56.94" y1="101.69" x2="161.79" y2="12.34" gradientUnits="userSpaceOnUse"><stop stop-color="#9C18FF"/><stop offset="1" stop-color="#12DEFF"/></linearGradient></defs></svg>
+    </a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#how">How it works</a>
+      <a href="#apply">Apply</a>
+      <a href="#creators">Creators</a>
+    </nav>
+    <a href="#apply" class="cta cta--sm" data-track="nav_apply">Apply now</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" style="position:relative">
+  <div class="atmos" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <!-- Shows "@handle invited you" when the link has ?ref=handle (one link per creator story) -->
+      <div class="ref-chip" id="refChip"><span class="ref-dot" id="refInitial">@</span><span><b id="refName">@creator</b> invited you to join</span></div>
+      <div>
+        <a href="#apply" class="pill">
+          <span class="pill-tag">Hiring</span>
+          <span class="pill-txt"><span class="pill-k">Creators wanted</span><span class="pill-s">Remote · Paid per view</span></span>
+        </a>
+      </div>
+      <h1 class="headline">Get <span class="text-brand">paid to post</span> short videos for an AI&nbsp;app</h1>
+      <p class="lede">Trade AI pays creators to make short-form content about our AI trading app. No big following needed. We give you the formats and coach you, you post, you get paid on views.</p>
+      <ul class="perks">
+        <li><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Paid on every 1K views</li>
+        <li><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Monthly base for top creators</li>
+        <li><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Beginners welcome</li>
+      </ul>
+      <div class="hero-cta">
+        <a href="#apply" class="cta cta--md cta--arrow" data-track="hero_apply">
+          <span>Apply in 2 minutes</span>
+          <span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M6.2 3.2 10.8 8l-4.6 4.8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <div class="proof">
+          <div class="avatars" aria-hidden="true">
+            <span class="avatar" style="background:linear-gradient(135deg,#9c18ff,#5b8cff)">S</span>
+            <span class="avatar" style="background:linear-gradient(135deg,#5b8cff,#12deff)">J</span>
+            <span class="avatar" style="background:linear-gradient(135deg,#c58bff,#9c18ff)">M</span>
+            <span class="avatar" style="background:linear-gradient(135deg,#6f4bff,#3ee0b0)">K</span>
+            <span class="avatar" style="background:linear-gradient(135deg,#ad3dff,#ff5d7a)">L</span>
+          </div>
+          <!-- EDIT: keep this number in sync with your active creator count -->
+          <p>Join <b>40+ creators</b> already getting paid</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured video testimonial (hero) -->
+    <div class="hero-media" data-reveal>
+      <div class="phone">
+        <div class="vslot" data-video="" data-poster="">
+          <div class="vslot-ph"><span class="play"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9.5-5.5z"/></svg></span>Featured creator video</div>
+          <div class="vmeta">
+            <span class="avatar" style="background:linear-gradient(135deg,#9c18ff,#12deff)">TA</span>
+            <div><div class="vmeta-name">Why I post for Trade AI</div><div class="vmeta-sub">Top creator · 60 sec</div></div>
+          </div>
+        </div>
+      </div>
+      <!-- EDIT: replace with your real numbers (e.g. biggest payout, top video views) -->
+      <div class="stat-float sf-1">
+        <span class="stat-ico" style="background:#3ee0b01f;color:#3ee0b0"><svg viewBox="0 0 16 16" fill="none"><path d="M8 2v12M11 4.5H6.5a2 2 0 000 4h3a2 2 0 010 4H5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <div><b>$4,000</b><span>best creator month</span></div>
+      </div>
+      <div class="stat-float sf-2">
+        <span class="stat-ico" style="background:#9c18ff26;color:#b866ff"><svg viewBox="0 0 16 16" fill="none"><path d="M2 12l4-4 3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><b>100K+</b><span>views per video</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section band" id="how">
+  <div class="wrap">
+    <h2 class="h2" data-reveal>How <span class="text-brand">it works</span></h2>
+    <ol class="steps">
+      <li class="step" data-reveal><div class="step-n">01</div><h3>Apply in 2 minutes</h3><p>A few quick questions so we know your style and experience. No minimum follower count.</p></li>
+      <li class="step" data-reveal><div class="step-n">02</div><h3>Onboarding call</h3><p>If it's a fit, you get a call with our founders: the formats that work, how pay works, how to set up your account.</p></li>
+      <li class="step" data-reveal><div class="step-n">03</div><h3>Post &amp; get paid</h3><p>Post daily, get coached on every video, and get paid on views. Top creators unlock a monthly base.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ QUALIFICATION FORM ============ -->
+<section class="section" id="apply">
+  <div class="wrap">
+    <p class="eyebrow">Applications open</p>
+    <h2 class="h2" data-reveal>Apply to <span class="text-brand">create with us</span></h2>
+    <p class="sub">Takes 2 minutes. We read every application and get back to you on WhatsApp or Instagram.</p>
+
+    <!--
+      ===================================================================
+      FORM SLOT
+      This is a working mock form. To use your own tool instead
+      (Tally, Typeform, Fillout, Airtable...), replace everything inside
+      <div id="form-slot"> ... </div> with the tool's embed code.
+      To keep this form and just collect answers, set FORM_ENDPOINT in
+      the <script> at the bottom (Zapier / Make / n8n webhook, Google
+      Apps Script, Supabase function...). Answers are sent as JSON.
+      ===================================================================
+    -->
+    <div class="form-shell" data-reveal>
+      <div class="form-card" id="form-slot">
+        <form id="applyForm" novalidate>
+          <div class="form-top"><h3 id="stepTitle">About you</h3><span id="stepCount">Step 1 of 3</span></div>
+          <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+          <!-- STEP 1: contact -->
+          <fieldset class="fstep is-on" data-step="1" data-title="About you" style="border:0;padding:0;margin:0">
+            <div class="row2">
+              <div class="field"><label for="f-name">First name <span class="req">*</span></label><input class="input" id="f-name" name="first_name" autocomplete="given-name" placeholder="Sarah" required><span class="err">Please enter your first name.</span></div>
+              <div class="field"><label for="f-email">Email <span class="req">*</span></label><input class="input" id="f-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required><span class="err">Please enter a valid email.</span></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="f-phone">WhatsApp number <span class="req">*</span></label><input class="input" id="f-phone" name="whatsapp" type="tel" autocomplete="tel" placeholder="+1 555 123 4567" required><span class="err">We need it to reach you.</span></div>
+              <div class="field"><label for="f-country">Where are you based? <span class="req">*</span></label>
+                <select class="input" id="f-country" name="location" required>
+                  <option value="">Select…</option>
+                  <option>United States</option><option>Canada</option><option>United Kingdom</option><option>Australia / New Zealand</option><option>Europe</option><option>Latin America</option><option>Other</option>
+                </select><span class="err">Please choose a location.</span></div>
+            </div>
+            <div class="field"><label for="f-social">Link to your best or most followed social page <span class="req">*</span></label>
+              <input class="input" id="f-social" name="social_link" placeholder="instagram.com/yourhandle" required>
+              <span class="hint">Don't worry, we don't filter on followers. We just want to see your style.</span>
+              <span class="err">Please add a link.</span></div>
+          </fieldset>
+
+          <!-- STEP 2: experience -->
+          <fieldset class="fstep" data-step="2" data-title="Your experience" style="border:0;padding:0;margin:0">
+            <div class="field"><span class="lbl">Have you been paid for content creation before? <span class="req">*</span></span>
+              <div class="choices" role="radiogroup">
+                <label class="choice"><input type="radio" name="paid_before" value="yes" required><span>Yes</span></label>
+                <label class="choice"><input type="radio" name="paid_before" value="no"><span>No</span></label>
+              </div><span class="err">Please pick one.</span></div>
+            <div class="field conditional" id="paidDetails"><label for="f-paid-how">If yes, how was it? What did you do?</label>
+              <textarea class="input" id="f-paid-how" name="paid_before_details" placeholder="Which campaigns or brands, how you got paid, how it went…"></textarea></div>
+            <div class="field"><span class="lbl">Have you done UGC or clipping campaigns before? <span class="req">*</span></span>
+              <div class="choices" role="radiogroup">
+                <label class="choice"><input type="radio" name="ugc_before" value="yes" required><span>Yes</span></label>
+                <label class="choice"><input type="radio" name="ugc_before" value="no"><span>No</span></label>
+              </div><span class="err">Please pick one.</span></div>
+            <div class="row2">
+              <div class="field"><label for="f-views">Total organic views to date <span class="req">*</span></label>
+                <select class="input" id="f-views" name="lifetime_views" required>
+                  <option value="">Select…</option>
+                  <option>Under 100K</option><option>100K – 1M</option><option>1M – 10M</option><option>10M – 30M</option><option>30M+</option>
+                </select><span class="hint">All platforms, all time, roughly.</span><span class="err">Please choose a range.</span></div>
+              <div class="field"><label for="f-start">When did you start posting? <span class="req">*</span></label>
+                <select class="input" id="f-start" name="started_posting" required>
+                  <option value="">Select…</option>
+                  <option>Haven't started yet</option><option>Less than 6 months ago</option><option>6 – 12 months ago</option><option>1 – 2 years ago</option><option>More than 2 years ago</option>
+                </select><span class="err">Please choose one.</span></div>
+            </div>
+            <div class="field"><span class="lbl">Comfortable talking on camera? <span class="req">*</span></span>
+              <div class="choices" role="radiogroup">
+                <label class="choice"><input type="radio" name="on_camera" value="yes" required><span>Yes, love it</span></label>
+                <label class="choice"><input type="radio" name="on_camera" value="learning"><span>Getting there</span></label>
+                <label class="choice"><input type="radio" name="on_camera" value="no"><span>Prefer faceless</span></label>
+              </div><span class="err">Please pick one.</span></div>
+          </fieldset>
+
+          <!-- STEP 3: goals -->
+          <fieldset class="fstep" data-step="3" data-title="Your goals" style="border:0;padding:0;margin:0">
+            <div class="field"><label for="f-job">What do you do right now? <span class="req">*</span></label>
+              <select class="input" id="f-job" name="current_job" required>
+                <option value="">Select…</option>
+                <option>Full-time job (9–5)</option><option>Part-time job</option><option>Student</option><option>Full-time creator</option><option>Between jobs</option><option>Other</option>
+              </select><span class="err">Please choose one.</span></div>
+            <div class="field"><span class="lbl">Would you like this to become your career? <span class="req">*</span></span>
+              <div class="choices" role="radiogroup">
+                <label class="choice"><input type="radio" name="career" value="yes" required><span>Yes, full-time</span></label>
+                <label class="choice"><input type="radio" name="career" value="side"><span>Side income for now</span></label>
+                <label class="choice"><input type="radio" name="career" value="unsure"><span>Not sure yet</span></label>
+              </div><span class="err">Please pick one.</span></div>
+            <div class="field"><label for="f-hours">How many videos could you post per day?</label>
+              <select class="input" id="f-hours" name="videos_per_day">
+                <option value="">Select…</option><option>1</option><option>2</option><option>3+</option>
+              </select></div>
+            <div class="field"><label for="f-ref">Who sent you here?</label>
+              <input class="input" id="f-ref" name="referred_by" placeholder="@creator handle">
+              <span class="hint">Filled in automatically if you came from a creator's story.</span></div>
+          </fieldset>
+
+          <input type="hidden" name="source" id="f-source">
+          <div class="form-nav">
+            <button type="button" class="btn-ghost" id="backBtn" hidden>← Back</button>
+            <span></span>
+            <button type="submit" class="cta cta--md" id="nextBtn">Continue</button>
+          </div>
+        </form>
+
+        <div class="success" id="success" role="status" aria-live="polite">
+          <div class="success-ico"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Application received</h3>
+          <p>Thanks <span id="successName"></span>! Our team reviews every application. If it's a fit, we'll message you on WhatsApp to book your onboarding call.</p>
+        </div>
+        <p class="form-foot" id="formFoot">We'll never share your info. No spam, promise.</p>
+      </div>
+    </div>
+    <p class="mock-note">Mock form: answers are logged in the browser console until <code>FORM_ENDPOINT</code> is set, or the slot is replaced by your form tool's embed.</p>
+  </div>
+</section>
+
+<!-- ============ VIDEO TESTIMONIALS ============ -->
+<section class="section band" id="creators">
+  <div class="wrap">
+    <p class="eyebrow">Social proof</p>
+    <h2 class="h2" data-reveal>Hear it from <span class="text-brand">our creators</span></h2>
+    <p class="sub">Real creators, real payouts. Here's what posting for Trade AI is actually like.</p>
+    <!-- Cards are generated from the TESTIMONIALS list in the <script> below. -->
+    <div class="wall" id="wall"></div>
+    <div class="wall-cta">
+      <a href="#apply" class="cta cta--md cta--arrow" data-track="wall_apply">
+        <span>Apply now</span>
+        <span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M6.2 3.2 10.8 8l-4.6 4.8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-row">
+    <span>© <span id="yr"></span> Trade AI. All rights reserved.</span>
+    <a href="https://gettrade.ai">gettrade.ai</a>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   CONFIG
+   ===================================================================== */
+
+// Where answers go. Leave empty = mock (answers logged in the console).
+// Example: "https://hooks.zapier.com/hooks/catch/xxx/yyy"
+const FORM_ENDPOINT = "";
+
+// Video testimonials (10-15). For each card fill in:
+//   video:  URL of the .mp4 (vertical 9:16). Empty = placeholder.
+//   poster: optional thumbnail image URL.
+//   stat:   optional green badge, e.g. "$2.1K last month" or "1.2M views".
+const TESTIMONIALS = [
+  { name: "Creator 01", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 02", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 03", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 04", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 05", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 06", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 07", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 08", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 09", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 10", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 11", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+  { name: "Creator 12", handle: "@handle", video: "", poster: "", stat: "", quote: "" },
+];
+
+/* =====================================================================
+   Referral tracking: ?ref=sarah  ->  "@sarah invited you" + prefilled form
+   Also keeps utm_* params, sent with the application as `source`.
+   ===================================================================== */
+const params = new URLSearchParams(location.search);
+const ref = (params.get("ref") || params.get("r") || "").replace(/^@/, "").replace(/[^\w.\-]/g, "").slice(0, 30);
+if (ref) {
+  document.getElementById("refChip").classList.add("is-on");
+  document.getElementById("refName").textContent = "@" + ref;
+  document.getElementById("refInitial").textContent = ref[0].toUpperCase();
+  document.getElementById("f-ref").value = "@" + ref;
+}
+const source = {};
+for (const [k, v] of params) if (k === "ref" || k === "r" || k.startsWith("utm_")) source[k] = v.slice(0, 100);
+document.getElementById("f-source").value = JSON.stringify(source);
+
+/* =====================================================================
+   Video slots
+   ===================================================================== */
+const GRADS = ["#9c18ff,#5b8cff","#5b8cff,#12deff","#c58bff,#9c18ff","#6f4bff,#3ee0b0","#ad3dff,#ff5d7a","#4d77d9,#b866ff"];
+const PLAY = '<span class="play"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9.5-5.5z"/></svg></span>';
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function mountVideo(slot, src, poster){
+  if (!src) return;
+  const v = document.createElement("video");
+  v.src = src; v.playsInline = true; v.preload = "metadata"; v.loop = true;
+  if (poster) v.poster = poster;
+  slot.querySelector(".vslot-ph")?.remove();
+  slot.prepend(v);
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.setAttribute("aria-label","Play video");
+  btn.style.cssText = "position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:none;border:0;cursor:pointer";
+  btn.innerHTML = PLAY;
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".vslot video").forEach(o => { if (o !== v) o.pause(); });
+    if (v.paused) { v.muted = false; v.play(); btn.style.opacity = 0; } else { v.pause(); btn.style.opacity = 1; }
+  });
+  v.addEventListener("pause", () => btn.style.opacity = 1);
+  slot.append(btn);
+}
+
+const wall = document.getElementById("wall");
+TESTIMONIALS.forEach((t, i) => {
+  const card = document.createElement("article");
+  card.className = "vcard"; card.setAttribute("data-reveal","");
+  const initials = esc((t.name || "C").replace(/[^A-Za-z ]/g,"").split(" ").map(w=>w[0]).join("").slice(0,2) || "C");
+  card.innerHTML =
+    '<div class="vslot">' +
+      (t.stat ? '<span class="vbadge">' + esc(t.stat) + '</span>' : '') +
+      '<div class="vslot-ph">' + PLAY + 'Video coming soon</div>' +
+      '<div class="vmeta"><span class="avatar" style="background:linear-gradient(135deg,' + GRADS[i % GRADS.length] + ')">' + initials + '</span>' +
+      '<div><div class="vmeta-name">' + esc(t.name) + '</div><div class="vmeta-sub">' + esc(t.handle) + '</div></div></div>' +
+    '</div>' +
+    (t.quote ? '<p class="vquote">“' + esc(t.quote) + '”</p>' : '');
+  wall.append(card);
+  mountVideo(card.querySelector(".vslot"), t.video, t.poster);
+});
+document.querySelectorAll(".hero-media .vslot").forEach(s => mountVideo(s, s.dataset.video, s.dataset.poster));
+
+/* =====================================================================
+   Multi-step form
+   ===================================================================== */
+const form = document.getElementById("applyForm");
+const steps = [...form.querySelectorAll(".fstep")];
+const nextBtn = document.getElementById("nextBtn");
+const backBtn = document.getElementById("backBtn");
+let cur = 0;
+
+function showStep(n){
+  cur = n;
+  steps.forEach((s, i) => s.classList.toggle("is-on", i === n));
+  document.getElementById("stepTitle").textContent = steps[n].dataset.title;
+  document.getElementById("stepCount").textContent = "Step " + (n + 1) + " of " + steps.length;
+  document.getElementById("progressBar").style.width = ((n + 1) / steps.length * 100) + "%";
+  backBtn.hidden = n === 0;
+  nextBtn.textContent = n === steps.length - 1 ? "Submit application" : "Continue";
+}
+
+function validate(step){
+  let ok = true, first = null;
+  step.querySelectorAll(".field").forEach(f => {
+    const inputs = [...f.querySelectorAll("input,select,textarea")].filter(el => el.required);
+    if (!inputs.length) return;
+    let valid;
+    if (inputs[0].type === "radio") valid = !!f.querySelector("input:checked");
+    else valid = inputs.every(el => el.value.trim() && el.checkValidity());
+    f.classList.toggle("has-error", !valid);
+    if (!valid) { ok = false; first = first || inputs[0]; }
+  });
+  if (first) first.focus({ preventScroll: false });
+  return ok;
+}
+
+form.addEventListener("change", e => {
+  e.target.closest(".field")?.classList.remove("has-error");
+  if (e.target.name === "paid_before")
+    document.getElementById("paidDetails").classList.toggle("is-on", e.target.value === "yes");
+});
+backBtn.addEventListener("click", () => showStep(cur - 1));
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!validate(steps[cur])) return;
+  if (cur < steps.length - 1) { showStep(cur + 1); form.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+
+  const data = Object.fromEntries(new FormData(form));
+  data.submitted_at = new Date().toISOString();
+  data.page = location.href;
+  nextBtn.disabled = true; nextBtn.textContent = "Sending…";
+  try {
+    if (FORM_ENDPOINT) {
+      const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+    } else {
+      console.info("[mock] application", data);
+    }
+    document.getElementById("successName").textContent = data.first_name || "";
+    form.hidden = true;
+    document.getElementById("formFoot").hidden = true;
+    document.getElementById("success").classList.add("is-on");
+  } catch (err) {
+    console.error(err);
+    nextBtn.disabled = false; nextBtn.textContent = "Try again";
+    alert("Something went wrong. Please try again in a moment.");
+  }
+});
+showStep(0);
+
+/* Reveal on scroll */
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll("[data-reveal]").forEach(el => io.observe(el));
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
