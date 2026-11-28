@@ -282,8 +282,6 @@ textarea.input{min-height:5.5rem;resize:vertical}
   <div class="atmos" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-copy">
-      <!-- Shows "@handle invited you" when the link has ?ref=handle (one link per creator story) -->
-      <div class="ref-chip" id="refChip"><span class="ref-dot" id="refInitial">@</span><span><b id="refName">@creator</b> invited you to join</span></div>
       <div><span class="callout"><i aria-hidden="true"></i>Content creators / UGCs</span></div>
       <h1 class="headline">Get <span class="text-brand">paid to post</span> short videos for an AI&nbsp;app</h1>
       <p class="lede">No big following needed. Apply in 2 minutes, we reply on WhatsApp.</p>
@@ -443,15 +441,12 @@ const TESTIMONIALS = [
 ];
 
 /* =====================================================================
-   Referral tracking: ?ref=sarah  ->  "@sarah invited you" + prefilled form
+   Referral tracking: ?ref=sarah  ->  prefills "Who sent you here?"
    Also keeps utm_* params, sent with the application as `source`.
    ===================================================================== */
 const params = new URLSearchParams(location.search);
 const ref = (params.get("ref") || params.get("r") || "").replace(/^@/, "").replace(/[^\w.\-]/g, "").slice(0, 30);
 if (ref) {
-  document.getElementById("refChip").classList.add("is-on");
-  document.getElementById("refName").textContent = "@" + ref;
-  document.getElementById("refInitial").textContent = ref[0].toUpperCase();
   document.getElementById("f-ref").value = "@" + ref;
 }
 const source = {};

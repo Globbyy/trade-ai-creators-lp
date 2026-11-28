@@ -22,7 +22,7 @@ It's a single static file, `index.html`. No build step: deploy it anywhere (Verc
 | Use Tally/Typeform instead | Replace the contents of `<div id="form-slot">` with the embed |
 
 ## Referral links (one per creator)
-`https://<domain>/?ref=sarah` shows "**@sarah** invited you to join" in the hero and fills in the
+`https://<domain>/?ref=sarah` silently fills in the
 "Who sent you here?" field. `utm_*` params are also sent with each application (`source` field).
 This lets you see how many applications each creator's story brings in, and pay them for it.
 
