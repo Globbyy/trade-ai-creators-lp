@@ -112,23 +112,23 @@ button,input,select,textarea{font:inherit;color:inherit}
 @keyframes pill-pulse{50%{box-shadow:0 0 0 1px #9c18ff33,0 18px 56px -14px #9c18ffee}}
 
 /* Hero */
-.hero{padding-top:6.5rem;padding-bottom:4rem;overflow-x:clip}
+.hero{padding-top:5.5rem;padding-bottom:3rem;overflow-x:clip}
 main{overflow-x:clip}
-@media(min-width:1024px){.hero{padding-top:9.5rem;padding-bottom:6rem}}
+@media(min-width:1024px){.hero{padding-top:8rem;padding-bottom:4rem}}
 .hero-grid{display:grid;gap:3rem;align-items:center}
 @media(min-width:1024px){.hero-grid{grid-template-columns:1fr 26rem;gap:4rem}}
 .hero-copy{text-align:center}
-@media(min-width:1024px){.hero-copy{text-align:left}}
+
 .ref-chip{display:none;align-items:center;gap:.5rem;margin-bottom:1rem;padding:.375rem .75rem .375rem .375rem;border-radius:999px;border:1px solid var(--color-surface-border-strong);background:var(--color-surface-raised);font-size:.8125rem;color:var(--color-content-secondary)}
 .ref-chip.is-on{display:inline-flex}
 .ref-chip b{color:var(--color-content-primary);font-weight:600}
 .ref-dot{width:1.5rem;height:1.5rem;border-radius:999px;background:linear-gradient(135deg,#9c18ff,#12deff);display:grid;place-items:center;font-size:.6875rem;font-weight:700;color:#fff}
-.headline{font-weight:700;letter-spacing:var(--display-tracking);text-wrap:balance;line-height:1.05;margin:1.5rem 0 0;font-size:34px}
+.headline{font-weight:700;letter-spacing:var(--display-tracking);text-wrap:balance;line-height:1.05;margin:0 auto;max-width:15em;font-size:34px}
 @media(min-width:768px){.headline{font-size:44px}}
 @media(min-width:1024px){.headline{font-size:58px}}
-.lede{margin:1.25rem auto 0;max-width:36rem;color:var(--color-content-tertiary);font-size:1rem;line-height:1.625}
+.lede{margin:1rem auto 0;max-width:36rem;color:var(--color-content-tertiary);font-size:1rem;line-height:1.625}
 @media(min-width:640px){.lede{font-size:1.125rem}}
-@media(min-width:1024px){.lede{margin-inline:0}}
+
 .perks{list-style:none;padding:0;margin:1.75rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
 @media(min-width:1024px){.perks{justify-content:flex-start}}
 .perks li{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;color:var(--color-content-secondary);padding:.5rem .875rem;border-radius:999px;border:1px solid var(--color-surface-border);background:color-mix(in srgb,var(--color-surface-raised) 70%,transparent)}
@@ -191,7 +191,7 @@ main{overflow-x:clip}
 .step p{margin:0;font-size:.9375rem;color:var(--color-content-tertiary);line-height:1.55}
 
 /* Form */
-.form-shell{max-width:44rem;margin:2.75rem auto 0;position:relative}
+.form-shell{max-width:44rem;margin:2rem auto 0;position:relative}
 .form-shell::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:calc(1.5rem + 1px);background:linear-gradient(135deg,#8ca5ffd9,#b866ff2e 50%,#6f8bff8c);opacity:.55}
 .form-card{border-radius:1.5rem;background:linear-gradient(#10102480,#10102480),var(--color-surface-raised);padding:1.25rem;box-shadow:0 40px 120px -40px #9c18ff80}
 @media(min-width:640px){.form-card{padding:2.25rem}}
@@ -240,14 +240,12 @@ textarea.input{min-height:5.5rem;resize:vertical}
 .mock-note{margin:1.25rem auto 0;max-width:44rem;font-size:.75rem;color:var(--color-content-muted);text-align:center;border:1px dashed var(--color-surface-border-strong);border-radius:var(--radius-xl);padding:.625rem 1rem}
 
 /* Testimonials wall */
-.wall{margin-top:2.75rem;columns:2;column-gap:.75rem}
-@media(min-width:768px){.wall{columns:3;column-gap:1.25rem}}
-@media(min-width:1100px){.wall{columns:4}}
-.wall .vcard{break-inside:avoid;margin-bottom:.75rem;border-radius:1.5rem;border:1px solid var(--color-surface-border);background:var(--color-surface-raised);padding:.375rem;transition:transform .3s var(--ease),border-color .3s}
-@media(min-width:768px){.wall .vcard{margin-bottom:1.25rem}}
+.wall{margin-top:2rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+@media(min-width:768px){.wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}}
+@media(min-width:1100px){.wall{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.wall .vcard{border-radius:1.5rem;border:1px solid var(--color-surface-border);background:var(--color-surface-raised);padding:.375rem;transition:transform .3s var(--ease),border-color .3s}
 .wall .vcard:hover{transform:translateY(-3px);border-color:var(--color-surface-border-strong)}
 .wall .vslot{border-radius:1.25rem}
-.wall .vcard:nth-child(3n+2) .vslot{aspect-ratio:9/14}
 .vquote{padding:.75rem .625rem .5rem;font-size:.875rem;color:var(--color-content-secondary);line-height:1.5;margin:0}
 .wall-cta{display:flex;justify-content:center;margin-top:2.5rem}
 
@@ -272,97 +270,20 @@ textarea.input{min-height:5.5rem;resize:vertical}
     <a href="https://gettrade.ai" aria-label="Trade AI">
       <svg class="logo" viewBox="0 0 541 83" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Trade AI" xmlns="http://www.w3.org/2000/svg"><path d="M214.89 18.0999H193.63V3.3999H251.76V18.0999H230.5V81.4299H214.89V18.0999Z" fill="white"/><path d="M252.66 23.7599H267.36V32.4699C271.88 26.4799 278.1 22.8599 285.68 22.8599H287.83V38.0099H285.68C273.92 38.0099 267.36 44.2299 267.36 53.9599V81.4399H252.66V23.7599Z" fill="white"/><path d="M288.51 52.5999C288.51 35.4099 300.61 22.3999 316.67 22.3999C324.36 22.3999 330.81 25.4499 335.44 30.5399V23.7499H350.14V81.4299H335.44V74.6399C330.8 79.7299 324.36 82.7799 316.67 82.7799C300.61 82.7799 288.51 69.7699 288.51 52.5799V52.5999ZM335.44 52.5999C335.44 43.5499 328.65 36.6499 319.49 36.6499C310.33 36.6499 303.66 43.5499 303.66 52.5999C303.66 61.6499 310.44 68.5499 319.49 68.5499C328.54 68.5499 335.440 61.6499 335.44 52.5999Z" fill="white"/><path d="M358.17 52.6C358.17 35.41 370.27 22.4 386.33 22.4C394.02 22.4 400.47 25.45 405.1 30.54V0H419.8V81.43H405.1V74.64C400.46 79.73 394.02 82.78 386.33 82.78C370.27 82.78 358.17 69.77 358.17 52.58V52.6ZM405.11 52.6C405.11 43.55 398.32 36.65 389.16 36.65C380 36.65 373.33 43.55 373.33 52.6C373.33 61.65 380.11 68.55 389.16 68.55C398.21 68.55 405.11 61.65 405.11 52.6Z" fill="white"/><path d="M427.84 52.5999C427.84 35.4099 441.18 22.3999 458.83 22.3999C476.48 22.3999 489.82 35.4099 489.82 52.8199C489.82 54.3999 489.71 56.2099 489.37 57.6799H443.57C445.49 65.1399 451.49 70.0099 459.4 70.0099C465.39 70.0099 470.37 67.2999 472.97 63.5599H488.92C484.51 74.9799 473.09 82.7899 459.06 82.7899C441.19 82.7899 427.85 69.7799 427.85 52.5899L427.84 52.5999ZM443.67 46.9399H474.09C472.28 39.9299 466.4 35.1799 458.82 35.1799C451.24 35.1799 445.7 39.8199 443.67 46.9399Z" fill="white"/><path d="M495.34 32.7399C495.34 24.0299 501.47 17.4399 509.72 17.4399C514.02 17.4399 517.57 19.2699 519.97 22.3099V18.1299H526.39V47.3499H519.97V43.1699C517.56 46.2099 514.01 48.0399 509.72 48.0399C501.47 48.0399 495.34 41.4499 495.34 32.7399ZM519.97 32.7399C519.97 27.5799 516.13 23.6299 510.98 23.6299C505.83 23.6299 501.93 27.5799 501.93 32.7399C501.93 37.8999 505.77 41.8499 510.98 41.8499C516.19 41.8499 519.97 37.8999 519.97 32.7399Z" fill="url(#lg-a)"/><path d="M531.89 9.36981C531.89 7.01981 533.67 5.2998 535.96 5.2998C538.25 5.2998 540.08 7.01981 540.08 9.36981C540.08 11.7198 538.3 13.4398 535.96 13.4398C533.62 13.4398 531.890 11.6598 531.89 9.36981ZM532.75 18.1298H539.17V47.3498H532.75V18.1298Z" fill="url(#lg-b)"/><path d="M60.96 18.9396L0 81.5196H47.6L101.79 27.2996L91.17 17.8596C87.48 14.5796 82.97 12.7696 78.38 12.3996C72.1 11.8996 65.67 14.0996 60.95 18.9396" fill="url(#lg-c)"/><path d="M85.6501 60.1499L95.3501 70.0599C103.28 78.1599 116.32 78.1799 124.26 70.0899L163.12 30.5399L131.09 14.6899L85.6401 60.1499H85.6501Z" fill="url(#lg-d)"/><path d="M116.28 3.31982L170.97 52.3198V3.31982H116.28Z" fill="url(#lg-e)"/><defs><linearGradient id="lg-a" x1="479.33" y1="32.74" x2="592.57" y2="32.74" gradientUnits="userSpaceOnUse"><stop stop-color="#9C18FF"/><stop offset="1" stop-color="#12DEFF"/></linearGradient><linearGradient id="lg-b" x1="479.33" y1="26.32" x2="592.57" y2="26.32" gradientUnits="userSpaceOnUse"><stop stop-color="#9C18FF"/><stop offset="1" stop-color="#12DEFF"/></linearGradient><linearGradient id="lg-c" x1="26.54" y1="73.81" x2="135.38" y2="-18.96" gradientUnits="userSpaceOnUse"><stop stop-color="#9C18FF"/><stop offset="1" stop-color="#12DEFF"/></linearGradient><linearGradient id="lg-d" x1="56.5" y1="103.12" x2="160.62" y2="14.38" gradientUnits="userSpaceOnUse"><stop stop-color="#9C18FF"/><stop offset="1" stop-color="#12DEFF"/></linearGradient><linearGradient id="lg-e" x1="56.94" y1="101.69" x2="161.79" y2="12.34" gradientUnits="userSpaceOnUse"><stop stop-color="#9C18FF"/><stop offset="1" stop-color="#12DEFF"/></linearGradient></defs></svg>
     </a>
-    <nav class="nav" aria-label="Page sections">
-      <a href="#how">How it works</a>
-      <a href="#apply">Apply</a>
-      <a href="#creators">Creators</a>
-    </nav>
-    <a href="#apply" class="cta cta--sm" data-track="nav_apply">Apply now</a>
   </div>
 </header>
 
 <main>
-<!-- ============ HERO ============ -->
-<section class="hero" style="position:relative">
+<!-- ============ HERO + FORM ============ -->
+<section class="hero" id="apply" style="position:relative">
   <div class="atmos" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
+  <div class="wrap">
     <div class="hero-copy">
       <!-- Shows "@handle invited you" when the link has ?ref=handle (one link per creator story) -->
       <div class="ref-chip" id="refChip"><span class="ref-dot" id="refInitial">@</span><span><b id="refName">@creator</b> invited you to join</span></div>
-      <div>
-        <a href="#apply" class="pill">
-          <span class="pill-tag">Hiring</span>
-          <span class="pill-txt"><span class="pill-k">Creators wanted</span><span class="pill-s">Remote · Paid per view</span></span>
-        </a>
-      </div>
       <h1 class="headline">Get <span class="text-brand">paid to post</span> short videos for an AI&nbsp;app</h1>
-      <p class="lede">Trade AI pays creators to make short-form content about our AI trading app. No big following needed. We give you the formats and coach you, you post, you get paid on views.</p>
-      <ul class="perks">
-        <li><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Paid on every 1K views</li>
-        <li><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Monthly base for top creators</li>
-        <li><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Beginners welcome</li>
-      </ul>
-      <div class="hero-cta">
-        <a href="#apply" class="cta cta--md cta--arrow" data-track="hero_apply">
-          <span>Apply in 2 minutes</span>
-          <span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M6.2 3.2 10.8 8l-4.6 4.8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </a>
-        <div class="proof">
-          <div class="avatars" aria-hidden="true">
-            <span class="avatar" style="background:linear-gradient(135deg,#9c18ff,#5b8cff)">S</span>
-            <span class="avatar" style="background:linear-gradient(135deg,#5b8cff,#12deff)">J</span>
-            <span class="avatar" style="background:linear-gradient(135deg,#c58bff,#9c18ff)">M</span>
-            <span class="avatar" style="background:linear-gradient(135deg,#6f4bff,#3ee0b0)">K</span>
-            <span class="avatar" style="background:linear-gradient(135deg,#ad3dff,#ff5d7a)">L</span>
-          </div>
-          <!-- EDIT: keep this number in sync with your active creator count -->
-          <p>Join <b>40+ creators</b> already getting paid</p>
-        </div>
-      </div>
+      <p class="lede">No big following needed. Apply in 2 minutes, we reply on WhatsApp.</p>
     </div>
-
-    <!-- Featured video testimonial (hero) -->
-    <div class="hero-media" data-reveal>
-      <div class="phone">
-        <div class="vslot" data-video="" data-poster="">
-          <div class="vslot-ph"><span class="play"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9.5-5.5z"/></svg></span>Featured creator video</div>
-          <div class="vmeta">
-            <span class="avatar" style="background:linear-gradient(135deg,#9c18ff,#12deff)">TA</span>
-            <div><div class="vmeta-name">Why I post for Trade AI</div><div class="vmeta-sub">Top creator · 60 sec</div></div>
-          </div>
-        </div>
-      </div>
-      <!-- EDIT: replace with your real numbers (e.g. biggest payout, top video views) -->
-      <div class="stat-float sf-1">
-        <span class="stat-ico" style="background:#3ee0b01f;color:#3ee0b0"><svg viewBox="0 0 16 16" fill="none"><path d="M8 2v12M11 4.5H6.5a2 2 0 000 4h3a2 2 0 010 4H5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-        <div><b>$4,000</b><span>best creator month</span></div>
-      </div>
-      <div class="stat-float sf-2">
-        <span class="stat-ico" style="background:#9c18ff26;color:#b866ff"><svg viewBox="0 0 16 16" fill="none"><path d="M2 12l4-4 3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <div><b>100K+</b><span>views per video</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ HOW IT WORKS ============ -->
-<section class="section band" id="how">
-  <div class="wrap">
-    <h2 class="h2" data-reveal>How <span class="text-brand">it works</span></h2>
-    <ol class="steps">
-      <li class="step" data-reveal><div class="step-n">01</div><h3>Apply in 2 minutes</h3><p>A few quick questions so we know your style and experience. No minimum follower count.</p></li>
-      <li class="step" data-reveal><div class="step-n">02</div><h3>Onboarding call</h3><p>If it's a fit, you get a call with our founders: the formats that work, how pay works, how to set up your account.</p></li>
-      <li class="step" data-reveal><div class="step-n">03</div><h3>Post &amp; get paid</h3><p>Post daily, get coached on every video, and get paid on views. Top creators unlock a monthly base.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ QUALIFICATION FORM ============ -->
-<section class="section" id="apply">
-  <div class="wrap">
-    <p class="eyebrow">Applications open</p>
-    <h2 class="h2" data-reveal>Apply to <span class="text-brand">create with us</span></h2>
-    <p class="sub">Takes 2 minutes. We read every application and get back to you on WhatsApp or Instagram.</p>
 
     <!--
       ===================================================================
@@ -448,10 +369,6 @@ textarea.input{min-height:5.5rem;resize:vertical}
                 <label class="choice"><input type="radio" name="career" value="side"><span>Side income for now</span></label>
                 <label class="choice"><input type="radio" name="career" value="unsure"><span>Not sure yet</span></label>
               </div><span class="err">Please pick one.</span></div>
-            <div class="field"><label for="f-hours">How many videos could you post per day?</label>
-              <select class="input" id="f-hours" name="videos_per_day">
-                <option value="">Select…</option><option>1</option><option>2</option><option>3+</option>
-              </select></div>
             <div class="field"><label for="f-ref">Who sent you here?</label>
               <input class="input" id="f-ref" name="referred_by" placeholder="@creator handle">
               <span class="hint">Filled in automatically if you came from a creator's story.</span></div>
@@ -470,27 +387,18 @@ textarea.input{min-height:5.5rem;resize:vertical}
           <h3>Application received</h3>
           <p>Thanks <span id="successName"></span>! Our team reviews every application. If it's a fit, we'll message you on WhatsApp to book your onboarding call.</p>
         </div>
-        <p class="form-foot" id="formFoot">We'll never share your info. No spam, promise.</p>
+        <p class="form-foot" id="formFoot">We never share your info.</p>
       </div>
     </div>
-    <p class="mock-note">Mock form: answers are logged in the browser console until <code>FORM_ENDPOINT</code> is set, or the slot is replaced by your form tool's embed.</p>
   </div>
 </section>
 
 <!-- ============ VIDEO TESTIMONIALS ============ -->
-<section class="section band" id="creators">
+<section class="section band" id="creators" style="padding-top:3.5rem">
   <div class="wrap">
-    <p class="eyebrow">Social proof</p>
     <h2 class="h2" data-reveal>Hear it from <span class="text-brand">our creators</span></h2>
-    <p class="sub">Real creators, real payouts. Here's what posting for Trade AI is actually like.</p>
     <!-- Cards are generated from the TESTIMONIALS list in the <script> below. -->
     <div class="wall" id="wall"></div>
-    <div class="wall-cta">
-      <a href="#apply" class="cta cta--md cta--arrow" data-track="wall_apply">
-        <span>Apply now</span>
-        <span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M6.2 3.2 10.8 8l-4.6 4.8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-    </div>
   </div>
 </section>
 </main>
