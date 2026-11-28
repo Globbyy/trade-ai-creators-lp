@@ -123,6 +123,9 @@ main{overflow-x:clip}
 .ref-chip.is-on{display:inline-flex}
 .ref-chip b{color:var(--color-content-primary);font-weight:600}
 .ref-dot{width:1.5rem;height:1.5rem;border-radius:999px;background:linear-gradient(135deg,#9c18ff,#12deff);display:grid;place-items:center;font-size:.6875rem;font-weight:700;color:#fff}
+.callout{display:inline-flex;align-items:center;gap:.5rem;margin-bottom:1.25rem;padding:.5rem 1rem;border-radius:999px;border:1px solid #0000;font-size:.875rem;font-weight:600;letter-spacing:.01em;color:var(--color-content-primary);
+  background:linear-gradient(120deg,#150b2e,#0c0b1f 60%,#0f1430) padding-box,linear-gradient(115deg,#9c18ff,#5b8cff 55%,#c58bff) border-box;box-shadow:0 0 0 1px #9c18ff1a,0 10px 36px -12px #9c18ffcc}
+.callout i{width:.5rem;height:.5rem;border-radius:999px;background:var(--color-long);box-shadow:0 0 0 3px #3ee0b026}
 .headline{font-weight:700;letter-spacing:var(--display-tracking);text-wrap:balance;line-height:1.05;margin:0 auto;max-width:15em;font-size:34px}
 @media(min-width:768px){.headline{font-size:44px}}
 @media(min-width:1024px){.headline{font-size:58px}}
@@ -281,6 +284,7 @@ textarea.input{min-height:5.5rem;resize:vertical}
     <div class="hero-copy">
       <!-- Shows "@handle invited you" when the link has ?ref=handle (one link per creator story) -->
       <div class="ref-chip" id="refChip"><span class="ref-dot" id="refInitial">@</span><span><b id="refName">@creator</b> invited you to join</span></div>
+      <div><span class="callout"><i aria-hidden="true"></i>Content creators / UGCs</span></div>
       <h1 class="headline">Get <span class="text-brand">paid to post</span> short videos for an AI&nbsp;app</h1>
       <p class="lede">No big following needed. Apply in 2 minutes, we reply on WhatsApp.</p>
     </div>
