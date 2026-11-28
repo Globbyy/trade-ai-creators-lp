@@ -207,6 +207,8 @@ main{overflow-x:clip}
 .fstep.is-on{display:grid;animation:fade .35s var(--ease)}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}}
 .row2{display:grid;gap:1.25rem}
+.row2--always{grid-template-columns:1fr 1fr}
+.field-solo{display:contents}
 @media(min-width:640px){.row2{grid-template-columns:1fr 1fr}}
 .field{display:grid;gap:.5rem;min-width:0}
 .field>label,.field>.lbl{font-size:.875rem;font-weight:500;color:var(--color-content-secondary)}
@@ -234,7 +236,7 @@ textarea.input{min-height:5.5rem;resize:vertical}
 .btn-ghost{background:none;border:0;color:var(--color-content-tertiary);font-size:.9375rem;font-weight:500;cursor:pointer;padding:.75rem .25rem}
 .btn-ghost:hover{color:var(--color-content-primary)}
 .form-nav .cta:disabled{opacity:.7;cursor:default}
-@media(max-width:640px){.form-nav{flex-direction:column-reverse;align-items:stretch;gap:.25rem;margin-top:1rem}.nav-spacer{display:none}.form-nav .cta{width:100%;min-height:60px;font-size:1.0625rem}.form-nav .cta>span:first-child{flex:1;text-align:center;padding-left:42px}.btn-ghost{align-self:center}}
+@media(max-width:640px){.form-nav{flex-direction:column-reverse;align-items:stretch;gap:.25rem}.nav-spacer{display:none}.form-nav .cta{width:100%;min-height:60px;font-size:1.0625rem}.form-nav .cta>span:first-child{flex:1;text-align:center;padding-left:42px}.btn-ghost{align-self:center}}
 .form-foot{margin:1.25rem 0 0;text-align:center;font-size:.75rem;color:var(--color-content-muted)}
 .success{display:none;text-align:center;padding:1.5rem 0 .5rem}
 .success.is-on{display:block;animation:fade .4s var(--ease)}
@@ -244,6 +246,27 @@ textarea.input{min-height:5.5rem;resize:vertical}
 .success p{margin:.75rem auto 0;max-width:26rem;color:var(--color-content-tertiary)}
 .mock-note{margin:1.25rem auto 0;max-width:44rem;font-size:.75rem;color:var(--color-content-muted);text-align:center;border:1px dashed var(--color-surface-border-strong);border-radius:var(--radius-xl);padding:.625rem 1rem}
 
+/* Phone: step 1 fits one screen, Continue sits in the thumb zone */
+@media(max-width:640px){
+.hero{padding-top:4.5rem;padding-bottom:2rem}
+.callout{margin-bottom:.625rem;padding:.3125rem .875rem;font-size:.8125rem}
+.headline{font-size:29px}
+.lede{margin-top:.5rem;font-size:.9375rem;line-height:1.45}
+.form-shell{margin-top:1rem}
+.form-card{padding:1rem 1rem .75rem;border-radius:1.25rem}
+.form-shell::before{border-radius:calc(1.25rem + 1px)}
+.form-top{display:none}
+.progress{margin-bottom:.875rem}
+.fstep,.row2{gap:.75rem}
+.field{gap:.3125rem}
+.field>label,.field>.lbl{font-size:.8125rem}
+.input{padding:.625rem .875rem}
+.hint{font-size:.6875rem;line-height:1.35}
+.choice span{padding:.5rem .875rem}
+.form-nav{position:sticky;bottom:0;z-index:5;margin:.5rem -1rem 0;padding:.625rem 1rem calc(.625rem + env(safe-area-inset-bottom,0px));background:linear-gradient(#10102400,var(--color-surface-raised) 30%)}
+.form-nav .cta{min-height:56px}
+.form-foot{margin-top:.25rem}
+}
 /* Testimonials wall */
 .wall{margin-top:2rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
 @media(min-width:768px){.wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}}
@@ -300,7 +323,7 @@ textarea.input{min-height:5.5rem;resize:vertical}
       Apps Script, Supabase function...). Answers are sent as JSON.
       ===================================================================
     -->
-    <div class="form-shell" data-reveal>
+    <div class="form-shell">
       <div class="form-card" id="form-slot">
         <form id="applyForm" novalidate>
           <div class="form-top"><h3 id="stepTitle">About you</h3><span id="stepCount">Step 1 of 3</span></div>
@@ -308,17 +331,12 @@ textarea.input{min-height:5.5rem;resize:vertical}
 
           <!-- STEP 1: contact -->
           <fieldset class="fstep is-on" data-step="1" data-title="About you" style="border:0;padding:0;margin:0">
-            <div class="row2">
+            <div class="row2 row2--always">
               <div class="field"><label for="f-name">First name <span class="req">*</span></label><input class="input" id="f-name" name="first_name" autocomplete="given-name" placeholder="Sarah" required><span class="err">Please enter your first name.</span></div>
               <div class="field"><label for="f-email">Email <span class="req">*</span></label><input class="input" id="f-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required><span class="err">Please enter a valid email.</span></div>
             </div>
-            <div class="row2">
+            <div class="field-solo">
               <div class="field"><label for="f-phone">WhatsApp number <span class="req">*</span></label><input class="input" id="f-phone" name="whatsapp" type="tel" autocomplete="tel" placeholder="+1 555 123 4567" required><span class="err">We need it to reach you.</span></div>
-              <div class="field"><label for="f-country">Where are you based? <span class="req">*</span></label>
-                <select class="input" id="f-country" name="location" required>
-                  <option value="">Select…</option>
-                  <option>United States</option><option>Canada</option><option>United Kingdom</option><option>Australia / New Zealand</option><option>Europe</option><option>Latin America</option><option>Other</option>
-                </select><span class="err">Please choose a location.</span></div>
             </div>
             <div class="field"><label for="f-social">Link to your best or most followed social page <span class="req">*</span></label>
               <input class="input" id="f-social" name="social_link" placeholder="instagram.com/yourhandle" required>
@@ -328,6 +346,11 @@ textarea.input{min-height:5.5rem;resize:vertical}
 
           <!-- STEP 2: experience -->
           <fieldset class="fstep" data-step="2" data-title="Your experience" style="border:0;padding:0;margin:0">
+            <div class="field"><label for="f-country">Where are you based? <span class="req">*</span></label>
+                <select class="input" id="f-country" name="location" required>
+                  <option value="">Select…</option>
+                  <option>United States</option><option>Canada</option><option>United Kingdom</option><option>Australia / New Zealand</option><option>Europe</option><option>Latin America</option><option>Other</option>
+                </select><span class="err">Please choose a location.</span></div>
             <div class="field"><span class="lbl">Have you been paid for content creation before? <span class="req">*</span></span>
               <div class="choices" role="radiogroup">
                 <label class="choice"><input type="radio" name="paid_before" value="yes" required><span>Yes</span></label>
