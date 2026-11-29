@@ -51,7 +51,9 @@ function doPost(e) {
 }
 
 // Health check: open the web app URL in a browser, you should see {"ok":true}
-function doGet() { return json_({ ok: true, service: "trade-ai-applications" }); }
+function doGet() {
+  return json_({ ok: true, service: "trade-ai-applications" });
+}
 
 /**
  * When the setter changes the status of a "Nouveau" row, stamp "Contacté le".
