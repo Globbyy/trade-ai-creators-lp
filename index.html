@@ -237,6 +237,8 @@ textarea.input{min-height:5.5rem;resize:vertical}
 .btn-ghost:hover{color:var(--color-content-primary)}
 .form-nav .cta:disabled{opacity:.7;cursor:default}
 @media(max-width:640px){.form-nav{flex-direction:column-reverse;align-items:stretch;gap:.25rem}.nav-spacer{display:none}.form-nav .cta{width:100%;min-height:60px;font-size:1.0625rem}.form-nav .cta>span:first-child{flex:1;text-align:center;padding-left:42px}.btn-ghost{align-self:center}}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-err{margin:.75rem 0 0;padding:.625rem .875rem;border-radius:var(--radius-xl);background:#ff5d7a1a;border:1px solid #ff5d7a4d;color:#ffb3c1;font-size:.875rem}
 .form-foot{margin:1.25rem 0 0;text-align:center;font-size:.75rem;color:var(--color-content-muted)}
 .success{display:none;text-align:center;padding:1.5rem 0 .5rem}
 .success.is-on{display:block;animation:fade .4s var(--ease)}
@@ -402,6 +404,9 @@ textarea.input{min-height:5.5rem;resize:vertical}
           </fieldset>
 
           <input type="hidden" name="source" id="f-source">
+          <!-- Honeypot: hidden from people, bots fill it and get ignored -->
+          <input type="text" name="website" id="f-website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="form-err" id="formErr" role="alert" hidden>Something went wrong. Check your connection and tap “Try again”.</p>
           <div class="form-nav">
             <button type="button" class="btn-ghost" id="backBtn" hidden>← Back</button>
             <span class="nav-spacer"></span>
@@ -529,6 +534,7 @@ const form = document.getElementById("applyForm");
 const steps = [...form.querySelectorAll(".fstep")];
 const nextBtn = document.getElementById("nextBtn");
 const nextLbl = document.getElementById("nextLbl");
+const formErr = document.getElementById("formErr");
 const backBtn = document.getElementById("backBtn");
 let cur = 0;
 
@@ -572,11 +578,14 @@ form.addEventListener("submit", async e => {
   const data = Object.fromEntries(new FormData(form));
   data.submitted_at = new Date().toISOString();
   data.page = location.href;
-  nextBtn.disabled = true; nextLbl.textContent = "Sending…";
+  nextBtn.disabled = true; nextLbl.textContent = "Sending…"; formErr.hidden = true;
   try {
     if (FORM_ENDPOINT) {
-      const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      // text/plain avoids a CORS preflight, which Google Apps Script can't answer
+      const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
       if (!r.ok) throw new Error("HTTP " + r.status);
+      const res = await r.json().catch(() => ({ ok: true }));
+      if (res.ok === false) throw new Error(res.error || "rejected");
     } else {
       console.info("[mock] application", data);
     }
@@ -587,7 +596,7 @@ form.addEventListener("submit", async e => {
   } catch (err) {
     console.error(err);
     nextBtn.disabled = false; nextLbl.textContent = "Try again";
-    alert("Something went wrong. Please try again in a moment.");
+    formErr.hidden = false;
   }
 });
 showStep(0);
