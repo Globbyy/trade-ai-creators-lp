@@ -18,7 +18,7 @@ It's a single static file, `index.html`. No build step: deploy it anywhere (Verc
 | Video testimonials (10–15) | `TESTIMONIALS` list in the `<script>`: `video` = .mp4 URL (vertical 9:16), `poster`, `stat`, `quote` |
 | Featured hero video | `data-video` / `data-poster` on `.hero-media .vslot` |
 | Stats in the hero ($4,000 / 100K+ / 40+ creators) | Search for `EDIT:` comments |
-| Where form answers go | `FORM_ENDPOINT` = Google Apps Script web app URL (setup: `apps-script/README.md`) |
+| Where form answers go | `FORM_ENDPOINT` = Google Apps Script web app (set; setup in `apps-script/README.md`) |
 | Use Tally/Typeform instead | Replace the contents of `<div id="form-slot">` with the embed |
 
 ## Referral links (one per creator)
